@@ -47,19 +47,19 @@ const NavItems: FC<Props> = ({ activeItem, isMobile }) => {
           : "flex items-center gap-4 lg:gap-6"
       }
     >
-        {navItems.map((item, index) => (
-          <Link
-            key={item.link}
-            href={item.link}
-            className={`${itemClassName(activeItem === index)} block rounded-md font-medium transition-colors duration-200 ${
-              isMobile
-                ? "px-3 py-2 text-base hover:bg-black/5 dark:hover:bg-white/10"
-                : "py-2 text-sm lg:text-base"
-            }`}
-          >
-            {item.name}
-          </Link>
-        ))}
+      {navItems.map((item, index) => (
+        <Link
+          key={item.link}
+          href={item.link}
+          className={`${itemClassName(activeItem === index)} block rounded-md font-medium transition-colors duration-200 ${
+            isMobile
+              ? "px-3 py-2 text-base hover:bg-black/5 dark:hover:bg-white/10"
+              : "py-2 text-sm lg:text-base"
+          }`}
+        >
+          {item.name}
+        </Link>
+      ))}
     </div>
   );
 };

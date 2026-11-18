@@ -3,6 +3,12 @@
 import Link from "next/link";
 import { FC, useEffect, useState } from "react";
 import NavItems from "../utils/NavItems";
+import { ThemeSwitcher } from "../utils/ThemeSwitcher";
+import {
+  HiOutlineMenuAlt3,
+  HiOutlineUserCircle,
+  HiOutlineX,
+} from "react-icons/hi";
 
 type Props = {
   open: boolean;
@@ -10,9 +16,10 @@ type Props = {
   activeItem: number;
 };
 
-const Header: FC<Props> = (props) => {
-  const { open, setOpen, activeItem } = props;
+const Header: FC<Props> = ({ open, setOpen, activeItem }) => {
   const [active, setActive] = useState(false);
+  const [openSidebar, setOpenSidebar] = useState(false);
+  const iconClass = "cursor-pointer dark:text-white text-black";
 
   useEffect(() => {
     const handleScroll = () => setActive(window.scrollY > 80);
@@ -22,60 +29,72 @@ const Header: FC<Props> = (props) => {
   }, []);
 
   return (
-    <div className="relative z-[80] h-20 w-full">
-      <header
-        className={`h-20 w-full border-b border-black/10 bg-white dark:border-white/10 dark:bg-gray-950
-            ${
-              active
-                ? "fixed top-0 left-0 shadow-xl transition-all duration-300"
-                : ""
-            }`}
+    <div className="relative z-[80] w-full">
+      <div
+        className={`w-full border-b dark:border-[#ffffff1c] h-[80px] z-[80] dark:shadow ${
+          active ? "bg-white shadow-md dark:bg-opacity-50" : "bg-transparent"
+        }`}
       >
-        <div className="max-w-[1240px] h-full mx-auto flex items-center justify-between px-4">
-          <div>
-            <Link
-              href="/"
-              className="text-[20px] font-poppins font-[600] text-[#1e1e1e] dark:text-white"
-            >
-              Elearning
-            </Link>
-          </div>
-          <nav className="hidden md:block" aria-label="Primary navigation">
-            <NavItems activeItem={activeItem} isMobile={false} />
-          </nav>
+        <div className="w-[95%] 800px:w-[92%] m-auto py-2 h-full">
+          <div className="w-full h-[80px] flex items-center justify-between p-3">
+            <div>
+              <Link
+                href="/"
+                className="text-[25px] font-Poppins font-[500] text-black dark:text-white"
+              >
+                Elearning
+              </Link>
+            </div>
+            <div className="flex items-center gap-4">
+              <div
+                id="screen"
+                className={
+                  openSidebar
+                    ? "fixed w-full h-screen top-0 left-0 z-[99999] bg-[#00000024] 800px:hidden"
+                    : "hidden 800px:block"
+                }
+                onClick={(e) => {
+                  if ((e.target as HTMLElement).id === "screen") {
+                    setOpenSidebar(false);
+                  }
+                }}
+              >
+                <div
+                  className={
+                    openSidebar
+                      ? "w-[70%] h-screen bg-white dark:bg-slate-900 dark:bg-opacity-90 p-6 ml-auto"
+                      : ""
+                  }
+                >
+                  {openSidebar && (
+                    <HiOutlineX
+                      size={25}
+                      className={`${iconClass} ml-auto mt-3`}
+                      onClick={() => setOpenSidebar(false)}
+                    />
+                  )}
+                  <NavItems activeItem={activeItem} isMobile={openSidebar} />
+                </div>
+              </div>
+              <ThemeSwitcher />
 
-          <button
-            type="button"
-            className="rounded-md p-2 text-[#1e1e1e] hover:bg-black/5 focus:outline-none focus:ring-2 focus:ring-[#dc143c] md:hidden dark:text-white dark:hover:bg-white/10"
-            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-6 w-6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              {open ? (
-                <path strokeLinecap="round" d="m6 6 12 12M18 6 6 18" />
-              ) : (
-                <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />
-              )}
-            </svg>
-          </button>
+              <HiOutlineUserCircle
+                size={25}
+                className={iconClass}
+                onClick={() => setOpen(true)}
+              />
+              {/* only for mobile */}
+              <div className="800px:hidden">
+                <HiOutlineMenuAlt3
+                  size={25}
+                  className={iconClass}
+                  onClick={() => setOpenSidebar(true)}
+                />
+              </div>
+            </div>
+          </div>
         </div>
-        {open && (
-          <nav
-            className="absolute top-20 left-0 w-full border-b border-black/10 bg-white px-4 pb-4 shadow-lg md:hidden dark:border-white/10 dark:bg-gray-950"
-            aria-label="Mobile navigation"
-          >
-            <NavItems activeItem={activeItem} isMobile />
-          </nav>
-        )}
-      </header>
+      </div>
     </div>
   );
 };

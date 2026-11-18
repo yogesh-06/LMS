@@ -16,6 +16,8 @@ const config: Config = {
       screens: {
         "400px": "400px",
         "800px": "800px",
+        "1000px": "1000px",
+        "1100px": "1100px",
         "1200px": "1200px",
         "1300px": "1300px",
         "1500px": "1500px",

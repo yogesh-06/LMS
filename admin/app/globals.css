@@ -23,3 +23,58 @@ body {
   color: var(--foreground);
   font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
 }
+
+.hero_animation {
+  background-image: linear-gradient(
+    147.92deg,
+    hsla(239, 76%, 53%, 0.456) 10.41%,
+    hsla(0, 0%, 100%, 0) 89.25%
+  );
+  animation: changeBackgroundColor 8s ease-in-out infinite;
+}
+
+@keyframes changeBackgroundColor {
+  0%,
+  100% {
+    background-image: linear-gradient(
+      147.92deg,
+      hsla(239, 76%, 53%, 0.456) 10.41%,
+      hsla(0, 0%, 100%, 0) 89.25%
+    );
+  }
+  16.67% {
+    background-image: linear-gradient(
+      147.92deg,
+      hsla(126, 76%, 53%, 0.456) 10.41%,
+      hsla(0, 0%, 100%, 0) 89.25%
+    );
+  }
+  33.33% {
+    background-image: linear-gradient(
+      147.92deg,
+      hsla(189, 76%, 53%, 0.456) 10.41%,
+      hsla(0, 0%, 100%, 0) 89.25%
+    );
+  }
+  50% {
+    background-image: linear-gradient(
+      147.92deg,
+      hsla(242, 76%, 53%, 0.456) 10.41%,
+      hsla(0, 0%, 100%, 0) 89.25%
+    );
+  }
+  66.67% {
+    background-image: linear-gradient(
+      147.92deg,
+      hsla(295, 76%, 53%, 0.456) 10.41%,
+      hsla(0, 0%, 100%, 0) 89.25%
+    );
+  }
+  83.33% {
+    background-image: linear-gradient(
+      147.92deg,
+      hsla(212, 76%, 53%, 0.456) 10.41%,
+      hsla(0, 0%, 100%, 0) 89.25%
+    );
+  }
+}
