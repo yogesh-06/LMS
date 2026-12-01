@@ -1,7 +1,9 @@
+"use client";
 import type { Metadata } from "next";
 import { Josefin_Sans, Poppins } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./utils/TheameProvider";
+import { Providers } from "./Provider";
 
 const poppins = Poppins({
   weight: ["400", "500", "600", "700", "800", "900"],
@@ -15,11 +17,11 @@ const josefin = Josefin_Sans({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "ELearning | Online Learning Platform",
-  description:
-    "ELearning is a platform that provides online courses and educational resources for learners of all ages.",
-};
+// export const metadata: Metadata = {
+//   title: "ELearning | Online Learning Platform",
+//   description:
+//     "ELearning is a platform that provides online courses and educational resources for learners of all ages.",
+// };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -27,9 +29,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body
         className={`${poppins.variable} ${josefin.variable} min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased duration-300`}
       >
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
-        </ThemeProvider>
+        <Providers>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            {children}
+          </ThemeProvider>
+        </Providers>
       </body>
     </html>
   );

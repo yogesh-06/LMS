@@ -17,7 +17,8 @@ app.use(express.json({ limit: "50mb" }));
 app.use(cookieParser());
 app.use(
   cors({
-    origin: process.env.ORIGIN,
+    origin: [process.env.ORIGIN as string, "http://localhost:3000"],
+    credentials: true,
   }),
 );
 
