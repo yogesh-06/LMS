@@ -1,14 +1,21 @@
 "use client";
 
 import { useFormik } from "formik";
-import { FC, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import * as Yup from "yup";
-import { AiFillGithub, AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+import {
+  AiFillGithub,
+  AiOutlineEye,
+  AiOutlineEyeInvisible,
+} from "react-icons/ai";
 import { FcGoogle } from "react-icons/fc";
 import { styles } from "../styles/style";
+import { useLoginUserMutation } from "@/redux/features/auth/authApi";
+import toast from "react-hot-toast";
 
 type Props = {
   setRoute?: (route: string) => void;
+  setOpen: (open: boolean) => void;
 };
 
 const schema = Yup.object().shape({
@@ -18,16 +25,30 @@ const schema = Yup.object().shape({
     .min(6, "Password must be at least 6 characters"),
 });
 
-const Login: FC<Props> = ({ setRoute }) => {
+const Login: FC<Props> = ({ setRoute, setOpen }) => {
   const [showPassword, setShowPassword] = useState(false);
+  const [login, { isSuccess, error, data }] = useLoginUserMutation();
 
   const formik = useFormik({
     initialValues: { email: "", password: "" },
     validationSchema: schema,
     onSubmit: async ({ email, password }) => {
-      console.log(email, password);
+      await login({ email, password });
     },
   });
+
+  useEffect(() => {
+    if (isSuccess) {
+      setOpen(false);
+      toast.success(data?.message || "Login successfully!");
+    }
+    if (error) {
+      if ("data" in error) {
+        const errorData = error.data as { message: string };
+        toast.error(errorData.message || "Login failed!");
+      }
+    }
+  }, [isSuccess, error]);
 
   const { errors, touched, handleChange, handleSubmit, values } = formik;
 

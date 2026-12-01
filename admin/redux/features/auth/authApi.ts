@@ -1,5 +1,5 @@
 import { apiSlice } from "../api/apiSlice";
-import { userRegistration } from "./authSlice";
+import { userLogin, userLogout, userRegistration } from "./authSlice";
 
 type registerResponse = {
   message: string;
@@ -16,7 +16,6 @@ export const authApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     registerUser: builder.mutation<registerResponse, registrationData>({
       query: (data) => ({
-        // Backend: POST /api/v1/users/register
         url: "/api/v1/users/register",
         method: "POST",
         body: data,
@@ -38,14 +37,58 @@ export const authApi = apiSlice.injectEndpoints({
 
     activateUser: builder.mutation({
       query: ({ activationToken, activationCode }) => ({
-        // Backend: POST /api/v1/users/activate  (token + code in body)
         url: "/api/v1/users/activate",
         method: "POST",
         credentials: "include" as const,
         body: { activationToken, activationCode },
       }),
     }),
+
+    loginUser: builder.mutation({
+      query: ({ email, password }) => ({
+        url: "/api/v1/users/login",
+        method: "POST",
+        body: { email, password },
+        credentials: "include" as const,
+      }),
+      async onQueryStarted(args, { queryFulfilled, dispatch }) {
+        try {
+          const { data } = await queryFulfilled;
+          dispatch(
+            userLogin({
+              accessToken: data.accessToken || "",
+              user: data.user,
+            }),
+          );
+        } catch (error: any) {
+          console.log(error);
+        }
+      },
+    }),
+
+    logoutUser: builder.mutation({
+      query: () => ({
+        url: "/api/v1/users/logout",
+        method: "GET",
+        credentials: "include" as const,
+      }),
+      async onQueryStarted(args, { queryFulfilled, dispatch }) {
+        try {
+          await queryFulfilled;
+        } catch (error) {
+          // Still clear local session even if API rejects (e.g. role guard)
+          console.log(error);
+        } finally {
+          dispatch(userLogout());
+        }
+      },
+    }),
   }),
 });
 
-export const { useRegisterUserMutation, useActivateUserMutation } = authApi;
+export const {
+  useRegisterUserMutation,
+  useActivateUserMutation,
+  useLoginUserMutation,
+  useLogoutUserMutation,
+} = authApi;

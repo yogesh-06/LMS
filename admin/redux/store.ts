@@ -9,5 +9,21 @@ export const store = configureStore({
     auth: authSlice.reducer,
   },
   devTools: false,
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(apiSlice.middleware),
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(apiSlice.middleware),
 });
+
+const initializeApp = async () => {
+  await store.dispatch(
+    apiSlice.endpoints.refreshToken.initiate(undefined, {
+      forceRefetch: true,
+    }),
+  );
+  await store.dispatch(
+    apiSlice.endpoints.loadUser.initiate(undefined, {
+      forceRefetch: true,
+    }),
+  );
+};
+
+initializeApp();
