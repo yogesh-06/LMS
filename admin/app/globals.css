@@ -68,6 +68,13 @@ body {
   outline-offset: 2px;
 }
 
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 /* slim, theme-aware scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
@@ -108,5 +115,24 @@ body {
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+.shake {
+  animation: shake 0.35s ease-in-out;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: translateX(4px);
   }
 }

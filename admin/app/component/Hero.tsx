@@ -78,7 +78,7 @@ const Hero: FC = () => {
             />
             <button
               type="submit"
-              className="h-full shrink-0 rounded-xl bg-teal-600 px-5 font-Poppins text-sm font-semibold text-white transition hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+              className="h-full shrink-0 cursor-pointer rounded-xl bg-teal-600 px-5 font-Poppins text-sm font-semibold text-white transition hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
             >
               Search
             </button>

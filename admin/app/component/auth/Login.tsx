@@ -91,7 +91,7 @@ const Login: FC<Props> = ({ setRoute }) => {
             <button
               type="button"
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-2 top-1/2 mt-[3px] inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition hover:text-slate-700 dark:hover:text-slate-200"
+              className="absolute right-2 top-1/2 mt-[3px] inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-slate-400 transition hover:text-slate-700 dark:hover:text-slate-200"
               onClick={() => setShowPassword((prev) => !prev)}
             >
               {showPassword ? (
@@ -127,13 +127,13 @@ const Login: FC<Props> = ({ setRoute }) => {
         <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
-            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 font-Poppins text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800"
+            className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 font-Poppins text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800"
           >
             <FcGoogle size={20} /> Google
           </button>
           <button
             type="button"
-            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 font-Poppins text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800"
+            className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 font-Poppins text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800"
           >
             <AiFillGithub size={20} /> GitHub
           </button>
@@ -144,7 +144,7 @@ const Login: FC<Props> = ({ setRoute }) => {
           <button
             type="button"
             className={styles.link}
-            onClick={() => setRoute?.("Sign-Up")}
+            onClick={() => setRoute?.("signup")}
           >
             Sign up
           </button>

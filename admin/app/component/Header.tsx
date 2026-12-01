@@ -7,6 +7,8 @@ import NavItems from "../utils/NavItems";
 import { ThemeSwitcher } from "../utils/ThemeSwitcher";
 import CustomModal from "../utils/CustomModal";
 import Login from "./auth/Login";
+import Signup from "./auth/Signup";
+import Verification from "./auth/Verification";
 
 type Props = {
   open: boolean;
@@ -56,8 +58,14 @@ const Header: FC<Props> = ({ open, setOpen, activeItem, setRoute, route }) => {
     setOpenSidebar(false);
   };
 
+  const openSignup = () => {
+    setRoute("signup");
+    setOpen(true);
+    setOpenSidebar(false);
+  };
+
   const iconButtonClass =
-    "inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-teal-500/50 hover:text-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400/50 dark:hover:text-teal-300";
+    "inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-teal-500/50 hover:text-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400/50 dark:hover:text-teal-300";
 
   return (
     <header
@@ -80,14 +88,14 @@ const Header: FC<Props> = ({ open, setOpen, activeItem, setRoute, route }) => {
           <button
             type="button"
             onClick={openLogin}
-            className="hidden font-Poppins text-[15px] font-medium text-slate-700 transition hover:text-teal-700 dark:text-slate-200 dark:hover:text-teal-300 sm:block"
+            className="hidden cursor-pointer font-Poppins text-[15px] font-medium text-slate-700 transition hover:text-teal-700 dark:text-slate-200 dark:hover:text-teal-300 sm:block"
           >
             Sign in
           </button>
           <button
             type="button"
-            onClick={openLogin}
-            className="hidden rounded-xl bg-teal-600 px-5 py-2.5 font-Poppins text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400 sm:block"
+            onClick={openSignup}
+            className="hidden cursor-pointer rounded-xl bg-teal-600 px-5 py-2.5 font-Poppins text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400 sm:block"
           >
             Get Started
           </button>
@@ -143,15 +151,15 @@ const Header: FC<Props> = ({ open, setOpen, activeItem, setRoute, route }) => {
             <div className="mt-auto space-y-3 border-t border-slate-200 pt-5 dark:border-slate-700">
               <button
                 type="button"
-                onClick={openLogin}
-                className="w-full rounded-xl bg-teal-600 px-5 py-3 font-Poppins text-sm font-semibold text-white transition hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950"
+                onClick={openSignup}
+                className="w-full cursor-pointer rounded-xl bg-teal-600 px-5 py-3 font-Poppins text-sm font-semibold text-white transition hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950"
               >
                 Get Started
               </button>
               <button
                 type="button"
                 onClick={openLogin}
-                className="w-full rounded-xl border border-slate-300 px-5 py-3 font-Poppins text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800"
+                className="w-full cursor-pointer rounded-xl border border-slate-300 px-5 py-3 font-Poppins text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800"
               >
                 Sign in
               </button>
@@ -166,6 +174,24 @@ const Header: FC<Props> = ({ open, setOpen, activeItem, setRoute, route }) => {
           setOpen={setOpen}
           activeItem={activeItem}
           component={<Login setRoute={setRoute} />}
+          setRoute={setRoute}
+        />
+      )}
+      {route === "signup" && open && (
+        <CustomModal
+          open={open}
+          setOpen={setOpen}
+          activeItem={activeItem}
+          component={<Signup setRoute={setRoute} />}
+          setRoute={setRoute}
+        />
+      )}
+      {route === "verification" && open && (
+        <CustomModal
+          open={open}
+          setOpen={setOpen}
+          activeItem={activeItem}
+          component={<Verification setRoute={setRoute} />}
           setRoute={setRoute}
         />
       )}

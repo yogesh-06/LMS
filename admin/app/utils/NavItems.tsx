@@ -31,7 +31,7 @@ const NavItems: FC<Props> = ({ activeItem, isMobile = false, onNavigate }) => {
             href={item.link}
             onClick={onNavigate}
             aria-current={isActive ? "page" : undefined}
-            className={`rounded-full font-Poppins text-[15px] transition-colors duration-200 ${
+            className={`cursor-pointer rounded-full font-Poppins text-[15px] transition-colors duration-200 ${
               isMobile ? "px-4 py-3" : "px-4 py-2"
             } ${
               isActive
