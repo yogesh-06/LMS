@@ -2,65 +2,48 @@ import { FC } from "react";
 import Link from "next/link";
 
 export const navItems = [
-  {
-    name: "Dashboard",
-    link: "/dashboard",
-  },
-  {
-    name: "Courses",
-    link: "/courses",
-  },
-  {
-    name: "Students",
-    link: "/students",
-  },
-  {
-    name: "About",
-    link: "/about",
-  },
-  {
-    name: " Policies",
-    link: "/policies",
-  },
-  {
-    name: "FAQ",
-    link: "/faq",
-  },
+  { name: "Home", link: "/" },
+  { name: "Courses", link: "/courses" },
+  { name: "About", link: "/about" },
+  { name: "Policy", link: "/policy" },
+  { name: "FAQ", link: "/faq" },
 ];
 
 type Props = {
   activeItem: number;
-  isMobile: boolean;
+  isMobile?: boolean;
+  onNavigate?: () => void;
 };
 
-const NavItems: FC<Props> = ({ activeItem, isMobile }) => {
-  const itemClassName = (isActive: boolean) =>
-    isActive
-      ? "text-crimson dark:text-[#37a39a] font-semibold"
-      : "text-[#1e1e1e] dark:text-white hover:text-crimson dark:hover:text-[#37a39a]";
-
+const NavItems: FC<Props> = ({ activeItem, isMobile = false, onNavigate }) => {
   return (
-    <div
+    <nav
+      aria-label={isMobile ? "Mobile navigation" : "Primary navigation"}
       className={
-        isMobile
-          ? "mt-4 flex flex-col gap-1"
-          : "flex items-center gap-4 lg:gap-6"
+        isMobile ? "flex flex-col gap-1.5" : "flex items-center gap-1.5"
       }
     >
-      {navItems.map((item, index) => (
-        <Link
-          key={item.link}
-          href={item.link}
-          className={`${itemClassName(activeItem === index)} block rounded-md font-medium transition-colors duration-200 ${
-            isMobile
-              ? "px-3 py-2 text-base hover:bg-black/5 dark:hover:bg-white/10"
-              : "py-2 text-sm lg:text-base"
-          }`}
-        >
-          {item.name}
-        </Link>
-      ))}
-    </div>
+      {navItems.map((item, index) => {
+        const isActive = activeItem === index;
+        return (
+          <Link
+            key={item.link}
+            href={item.link}
+            onClick={onNavigate}
+            aria-current={isActive ? "page" : undefined}
+            className={`rounded-full font-Poppins text-[15px] transition-colors duration-200 ${
+              isMobile ? "px-4 py-3" : "px-4 py-2"
+            } ${
+              isActive
+                ? "bg-teal-600/10 font-semibold text-teal-700 dark:bg-teal-400/10 dark:text-teal-300"
+                : "font-medium text-slate-600 hover:bg-slate-900/5 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+            }`}
+          >
+            {item.name}
+          </Link>
+        );
+      })}
+    </nav>
   );
 };
 

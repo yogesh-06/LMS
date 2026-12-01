@@ -2,14 +2,37 @@
 @config "../tailwind.config.ts";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ---------- Design tokens (single source of truth for both themes) ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f8fb;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-2: #e8eef4;
+  --border: #e2e8f0;
+  --text-strong: #0f172a;
+  --text-muted: #64748b;
+  --accent: #0f766e;
+  --accent-bright: #14b8a6;
+  --accent-soft: #ccfbf1;
+  --hero-blob: #e0f2f1;
+  --hero-shadow: rgba(15, 23, 42, 0.1);
+  color-scheme: light;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #0a1120;
+  --foreground: #e2e8f0;
+  --surface: #182642;
+  --surface-2: #24365c;
+  --border: #33507f;
+  --text-strong: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #2dd4bf;
+  --accent-bright: #2dd4bf;
+  --accent-soft: #123f3a;
+  --hero-blob: #14324a;
+  --hero-shadow: rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -18,63 +41,72 @@
   --font-sans: var(--font-poppins);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
+  background-color: var(--background);
+  /* one soft wash at the top only — flat, no mesh/net texture */
+  background-image: radial-gradient(
+    52rem 30rem at 85% -8%,
+    rgba(45, 212, 191, 0.1),
+    transparent 65%
+  );
+  background-repeat: no-repeat;
   color: var(--foreground);
   font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.hero_animation {
-  background-image: linear-gradient(
-    147.92deg,
-    hsla(239, 76%, 53%, 0.456) 10.41%,
-    hsla(0, 0%, 100%, 0) 89.25%
-  );
-  animation: changeBackgroundColor 8s ease-in-out infinite;
+::selection {
+  background: rgba(20, 184, 166, 0.35);
 }
 
-@keyframes changeBackgroundColor {
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+/* slim, theme-aware scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+/* ---------- Hero illustration motion ---------- */
+.hero-float {
+  animation: heroFloat 7s ease-in-out infinite;
+}
+.hero-float-delayed {
+  animation: heroFloat 8s ease-in-out 1.2s infinite;
+}
+
+@keyframes heroFloat {
   0%,
   100% {
-    background-image: linear-gradient(
-      147.92deg,
-      hsla(239, 76%, 53%, 0.456) 10.41%,
-      hsla(0, 0%, 100%, 0) 89.25%
-    );
-  }
-  16.67% {
-    background-image: linear-gradient(
-      147.92deg,
-      hsla(126, 76%, 53%, 0.456) 10.41%,
-      hsla(0, 0%, 100%, 0) 89.25%
-    );
-  }
-  33.33% {
-    background-image: linear-gradient(
-      147.92deg,
-      hsla(189, 76%, 53%, 0.456) 10.41%,
-      hsla(0, 0%, 100%, 0) 89.25%
-    );
+    transform: translateY(0);
   }
   50% {
-    background-image: linear-gradient(
-      147.92deg,
-      hsla(242, 76%, 53%, 0.456) 10.41%,
-      hsla(0, 0%, 100%, 0) 89.25%
-    );
+    transform: translateY(-9px);
   }
-  66.67% {
-    background-image: linear-gradient(
-      147.92deg,
-      hsla(295, 76%, 53%, 0.456) 10.41%,
-      hsla(0, 0%, 100%, 0) 89.25%
-    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float,
+  .hero-float-delayed {
+    animation: none;
   }
-  83.33% {
-    background-image: linear-gradient(
-      147.92deg,
-      hsla(212, 76%, 53%, 0.456) 10.41%,
-      hsla(0, 0%, 100%, 0) 89.25%
-    );
+  html {
+    scroll-behavior: auto;
   }
 }

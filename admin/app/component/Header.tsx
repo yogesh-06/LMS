@@ -2,100 +2,174 @@
 
 import Link from "next/link";
 import { FC, useEffect, useState } from "react";
+import { BiMenuAltRight, BiUserCircle, BiX } from "react-icons/bi";
 import NavItems from "../utils/NavItems";
 import { ThemeSwitcher } from "../utils/ThemeSwitcher";
-import {
-  HiOutlineMenuAlt3,
-  HiOutlineUserCircle,
-  HiOutlineX,
-} from "react-icons/hi";
+import CustomModal from "../utils/CustomModal";
+import Login from "./auth/Login";
 
 type Props = {
   open: boolean;
   setOpen: (open: boolean) => void;
   activeItem: number;
+  setRoute: (route: string) => void;
+  route: string;
 };
 
-const Header: FC<Props> = ({ open, setOpen, activeItem }) => {
-  const [active, setActive] = useState(false);
+const Logo = ({ onClick }: { onClick?: () => void }) => (
+  <Link
+    href="/"
+    onClick={onClick}
+    className="flex shrink-0 items-center gap-2.5"
+    aria-label="ELearning home"
+  >
+    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-teal-600 font-Josefin text-xl font-bold text-white shadow-md shadow-teal-600/25">
+      E
+    </span>
+    <span className="font-Poppins text-[21px] font-semibold tracking-tight text-slate-900 dark:text-white">
+      E<span className="text-teal-600 dark:text-teal-300">Learning</span>
+    </span>
+  </Link>
+);
+
+const Header: FC<Props> = ({ open, setOpen, activeItem, setRoute, route }) => {
+  const [scrolled, setScrolled] = useState(false);
   const [openSidebar, setOpenSidebar] = useState(false);
-  const iconClass = "cursor-pointer dark:text-white text-black";
 
   useEffect(() => {
-    const handleScroll = () => setActive(window.scrollY > 80);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  return (
-    <div className="relative z-[80] w-full">
-      <div
-        className={`w-full border-b dark:border-[#ffffff1c] h-[80px] z-[80] dark:shadow ${
-          active ? "bg-white shadow-md dark:bg-opacity-50" : "bg-transparent"
-        }`}
-      >
-        <div className="w-[95%] 800px:w-[92%] m-auto py-2 h-full">
-          <div className="w-full h-[80px] flex items-center justify-between p-3">
-            <div>
-              <Link
-                href="/"
-                className="text-[25px] font-Poppins font-[500] text-black dark:text-white"
-              >
-                Elearning
-              </Link>
-            </div>
-            <div className="flex items-center gap-4">
-              <div
-                id="screen"
-                className={
-                  openSidebar
-                    ? "fixed w-full h-screen top-0 left-0 z-[99999] bg-[#00000024] 800px:hidden"
-                    : "hidden 800px:block"
-                }
-                onClick={(e) => {
-                  if ((e.target as HTMLElement).id === "screen") {
-                    setOpenSidebar(false);
-                  }
-                }}
-              >
-                <div
-                  className={
-                    openSidebar
-                      ? "w-[70%] h-screen bg-white dark:bg-slate-900 dark:bg-opacity-90 p-6 ml-auto"
-                      : ""
-                  }
-                >
-                  {openSidebar && (
-                    <HiOutlineX
-                      size={25}
-                      className={`${iconClass} ml-auto mt-3`}
-                      onClick={() => setOpenSidebar(false)}
-                    />
-                  )}
-                  <NavItems activeItem={activeItem} isMobile={openSidebar} />
-                </div>
-              </div>
-              <ThemeSwitcher />
+  useEffect(() => {
+    document.body.style.overflow = openSidebar ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [openSidebar]);
 
-              <HiOutlineUserCircle
-                size={25}
-                className={iconClass}
-                onClick={() => setOpen(true)}
-              />
-              {/* only for mobile */}
-              <div className="800px:hidden">
-                <HiOutlineMenuAlt3
-                  size={25}
-                  className={iconClass}
-                  onClick={() => setOpenSidebar(true)}
-                />
-              </div>
+  const openLogin = () => {
+    setRoute("login");
+    setOpen(true);
+    setOpenSidebar(false);
+  };
+
+  const iconButtonClass =
+    "inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-teal-500/50 hover:text-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400/50 dark:hover:text-teal-300";
+
+  return (
+    <header
+      className={`sticky top-0 z-[80] w-full border-b backdrop-blur-xl transition-all duration-300 ${
+        scrolled
+          ? "border-slate-200/80 bg-white/85 shadow-[0_8px_30px_rgba(15,23,42,0.06)] dark:border-slate-800 dark:bg-[#0a1120]/85 dark:shadow-black/20"
+          : "border-slate-200/60 bg-white/60 dark:border-slate-800/70 dark:bg-[#0a1120]/60"
+      }`}
+    >
+      <div className="mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Logo />
+
+        <div className="hidden lg:block">
+          <NavItems activeItem={activeItem} />
+        </div>
+
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <ThemeSwitcher />
+
+          <button
+            type="button"
+            onClick={openLogin}
+            className="hidden font-Poppins text-[15px] font-medium text-slate-700 transition hover:text-teal-700 dark:text-slate-200 dark:hover:text-teal-300 sm:block"
+          >
+            Sign in
+          </button>
+          <button
+            type="button"
+            onClick={openLogin}
+            className="hidden rounded-xl bg-teal-600 px-5 py-2.5 font-Poppins text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400 sm:block"
+          >
+            Get Started
+          </button>
+
+          <button
+            type="button"
+            aria-label="Account"
+            onClick={openLogin}
+            className={`${iconButtonClass} sm:hidden`}
+          >
+            <BiUserCircle size={21} />
+          </button>
+          <button
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={openSidebar}
+            onClick={() => setOpenSidebar(true)}
+            className={`${iconButtonClass} lg:hidden`}
+          >
+            <BiMenuAltRight size={21} />
+          </button>
+        </div>
+      </div>
+
+      {/* ------- Mobile drawer ------- */}
+      {openSidebar && (
+        <div className="fixed inset-0 z-[90] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <button
+            type="button"
+            aria-label="Close menu"
+            className="absolute inset-0 h-full w-full cursor-default bg-slate-950/50 backdrop-blur-[2px]"
+            onClick={() => setOpenSidebar(false)}
+          />
+          <div className="absolute right-0 top-0 flex h-full w-[82%] max-w-[330px] flex-col bg-white p-5 shadow-2xl dark:bg-slate-900">
+            <div className="mb-7 flex items-center justify-between">
+              <Logo onClick={() => setOpenSidebar(false)} />
+              <button
+                type="button"
+                aria-label="Close menu"
+                onClick={() => setOpenSidebar(false)}
+                className={iconButtonClass}
+              >
+                <BiX size={22} />
+              </button>
+            </div>
+
+            <NavItems
+              activeItem={activeItem}
+              isMobile
+              onNavigate={() => setOpenSidebar(false)}
+            />
+
+            <div className="mt-auto space-y-3 border-t border-slate-200 pt-5 dark:border-slate-700">
+              <button
+                type="button"
+                onClick={openLogin}
+                className="w-full rounded-xl bg-teal-600 px-5 py-3 font-Poppins text-sm font-semibold text-white transition hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950"
+              >
+                Get Started
+              </button>
+              <button
+                type="button"
+                onClick={openLogin}
+                className="w-full rounded-xl border border-slate-300 px-5 py-3 font-Poppins text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800"
+              >
+                Sign in
+              </button>
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      )}
+
+      {route === "login" && open && (
+        <CustomModal
+          open={open}
+          setOpen={setOpen}
+          activeItem={activeItem}
+          component={<Login setRoute={setRoute} />}
+          setRoute={setRoute}
+        />
+      )}
+    </header>
   );
 };
 
