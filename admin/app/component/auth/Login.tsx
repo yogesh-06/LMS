@@ -12,6 +12,7 @@ import { FcGoogle } from "react-icons/fc";
 import { styles } from "../styles/style";
 import { useLoginUserMutation } from "@/redux/features/auth/authApi";
 import toast from "react-hot-toast";
+import { signIn } from "next-auth/react";
 
 type Props = {
   setRoute?: (route: string) => void;
@@ -149,12 +150,14 @@ const Login: FC<Props> = ({ setRoute, setOpen }) => {
           <button
             type="button"
             className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 font-Poppins text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800"
+            onClick={() => signIn("google")}
           >
             <FcGoogle size={20} /> Google
           </button>
           <button
             type="button"
             className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 font-Poppins text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800"
+            onClick={() => signIn("github")}
           >
             <AiFillGithub size={20} /> GitHub
           </button>

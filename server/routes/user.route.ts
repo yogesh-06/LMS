@@ -21,7 +21,7 @@ const userRouter = express.Router();
 userRouter.post("/register", registerUser);
 userRouter.post("/activate", activateUser);
 userRouter.post("/login", loginUser);
-userRouter.get("/logout", isAuthenticated, authorizeRoles("admin"), logoutUser);
+userRouter.get("/logout", isAuthenticated, logoutUser);
 userRouter.get("/refresh-token", updateAccessToken);
 userRouter.get("/me", isAuthenticated, getUser);
 userRouter.post("/social-auth", socialAuth);

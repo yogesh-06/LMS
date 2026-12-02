@@ -4,6 +4,7 @@ import { Josefin_Sans, Poppins } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./utils/TheameProvider";
 import { Providers } from "./Provider";
+import { SessionProvider } from "next-auth/react";
 
 const poppins = Poppins({
   weight: ["400", "500", "600", "700", "800", "900"],
@@ -30,9 +31,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className={`${poppins.variable} ${josefin.variable} min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased duration-300`}
       >
         <Providers>
-          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-            {children}
-          </ThemeProvider>
+          <SessionProvider>
+            <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+              {children}
+            </ThemeProvider>
+          </SessionProvider>
         </Providers>
       </body>
     </html>

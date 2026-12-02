@@ -11,7 +11,11 @@ import CustomModal from "../utils/CustomModal";
 import Login from "./auth/Login";
 import Signup from "./auth/Signup";
 import Verification from "./auth/Verification";
-import { useLogoutUserMutation } from "@/redux/features/auth/authApi";
+import {
+  useLogoutUserMutation,
+  useSocialAuthMutation,
+} from "@/redux/features/auth/authApi";
+import { useSession } from "next-auth/react";
 
 type Props = {
   open: boolean;
@@ -92,9 +96,25 @@ const Header: FC<Props> = ({ open, setOpen, activeItem, setRoute, route }) => {
   const profileMenuRef = useRef<HTMLDivElement>(null);
 
   const { user } = useSelector((state: any) => state.auth);
+  const { data } = useSession();
+  const [socialAuth, { isSuccess, error }] = useSocialAuthMutation();
   const [logoutUser, { isLoading: isLoggingOut }] = useLogoutUserMutation();
-
   const isLoggedIn = Boolean(user && typeof user === "object" && user.name);
+
+  useEffect(() => {
+    if (!user) {
+      if (data) {
+        socialAuth({
+          email: data?.user?.email || "",
+          name: data?.user?.name || "",
+          avatar: data?.user?.image || "",
+        });
+      }
+    }
+    if (isSuccess) {
+      toast.success("Logged in successfully");
+    }
+  }, [data, user]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24);
